@@ -111,8 +111,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <div class="steps">
 <div class="step"><div class="num">١</div><h3>اختار الكتاب</h3><p>تصفّح المكتبة واقرأ العينة المجانية من أي كتاب يعجبك.</p></div>
 <div class="step"><div class="num">٢</div><h3>حوّل بإنستاباي</h3><p>اضغط «اشتري الكتاب» وحوّل المبلغ على عنوان إنستاباي اللي هيظهر لك.</p></div>
-<div class="step"><div class="num">٣</div><h3>ابعت إثبات التحويل</h3><p>ابعت صورة التحويل أو الرقم المرجعي عشان نأكد طلبك.</p></div>
-<div class="step"><div class="num">٤</div><h3>استلم نسختك</h3><p>بعد تأكيد الدفع توصلك نسختك الرقمية وتقراها على أي جهاز.</p></div>
+<div class="step"><div class="num">٣</div><h3>ابعت إثبات التحويل</h3><p>ابعت صورة التحويل أو الرقم المرجعي على الإيميل عشان نأكد طلبك.</p></div>
+<div class="step"><div class="num">٤</div><h3>استلم نسختك</h3><p>بعد تأكيد الدفع توصلك نسختك الرقمية على الجيميل بتاعك خلال يوم واحد، وتقراها على أي جهاز.</p></div>
 </div>
 </section>
 <section id="author" class="reveal">
@@ -142,10 +142,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <p>حوّل المبلغ بإنستاباي على العنوان ده، وبعدين ابعت إثبات التحويل عشان تستلم نسختك.</p>
 <div class="payline" id="mPay">—</div>
 <p id="mPrice" style="text-align:center;font-weight:900;color:var(--orange2);font-size:20px"></p>
-<div class="btns" style="justify-content:center"><button class="btn ghost" onclick="closeModal()">إغلاق</button></div>
+<p id="mWait" style="display:none;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);border-radius:14px;padding:16px;margin-top:16px;text-align:center;color:var(--cream);font-weight:700">تمام، استنى هيجيلك الكتاب على الجيميل بتاعك خلال يوم واحد بعد تأكيد التحويل 📩</p>
+<div class="btns" style="justify-content:center"><a class="btn primary" id="mMail" href="#">ابعت إثبات التحويل بالإيميل</a><button class="btn ghost" onclick="closeModal()">إغلاق</button></div>
 </div></div>
 <script>
-const STORE = { instapayAddress: "", instapayName: "Yassen" };
+const STORE = { instapayAddress: "01121654717", instapayName: "Yassen", email: "yassen01150115@gmail.com" };
 let books = [], activeCat = "الكل";
 const arNum = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 async function loadBooks(){
@@ -180,6 +181,9 @@ function buy(id){
   document.getElementById("mTitle").textContent = "شراء: " + b.title;
   document.getElementById("mPay").textContent = STORE.instapayAddress || "عنوان الدفع هيظهر هنا";
   document.getElementById("mPrice").textContent = "المبلغ: " + arNum(b.price) + " جنيه — باسم " + STORE.instapayName;
+  const subj = encodeURIComponent("إثبات تحويل — " + b.title);
+  const body = encodeURIComponent("أهلًا ياسين،\nحوّلت مبلغ " + b.price + " جنيه بإنستاباي لشراء كتاب: " + b.title + "\nالرقم المرجعي للتحويل: \nاسمي: \nمرفق صورة إثبات التحويل.");
+  const mail = document.getElementById("mMail"); mail.href = "mailto:" + STORE.email + "?subject=" + subj + "&body=" + body; mail.onclick = () => { document.getElementById("mWait").style.display = "block"; };
   document.getElementById("modal").classList.add("open");
 }
 function closeModal(){ document.getElementById("modal").classList.remove("open"); }
